@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenTac — Unified Visuo-Tactile Robotics Research Series</title>
+  <meta name="description" content="OpenTac is a unified visuo-tactile robotics series spanning OpenTacBench (large-scale sim-and-real dataset & benchmark), OpenTacMem (tactile memory for coding agents), and OpenTacOmni (Real2Sim2Real).">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script src="site.js?v=11" defer></script>
+</head>
+<body id="top">
+  <!-- Sticky Neutral Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="brand-home" aria-label="OpenTac Home">
+        <span class="tri-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>OpenTac</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#framework">Series</a>
+        <a href="#highlights">Findings</a>
+        <a href="#results">Results</a>
+        <a href="#resources">Resources</a>
+        <a href="#citation">BibTeX</a>
+      </nav>
+      <div class="header-portals">
+        <button class="portal-btn is-bench" type="button" data-open-paper="bench">OpenTacBench</button>
+        <button class="portal-btn is-mem" type="button" data-open-paper="mem">OpenTacMem</button>
+        <button class="portal-btn is-omni" type="button" data-open-paper="omni">OpenTacOmni</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- BAND 1: Scroll-Driven & Click-Driven Sticky Morph Stage (Centered OpenTac -> Split Left/Right Studio) -->
+    <section class="hero-runway band-wash" id="hero-runway">
+      <div class="hero-sticky" id="hero-stage" data-expanded="false" data-paper="bench">
+        <div class="hero-ambient" aria-hidden="true"></div>
+
+        <!-- Full-Bleed Ambient Video Backdrop for Standalone OpenTac Cover -->
+        <div class="cover-bg" id="cover-bg" aria-hidden="true">
+          <video class="cover-bg-video is-active" id="cover-vid-a" autoplay muted loop playsinline preload="auto"
+            src="assets/mem/can-select.mp4" poster="assets/mem/can-select.jpg"></video>
+          <video class="cover-bg-video" id="cover-vid-b" muted loop playsinline preload="none"></video>
+          <div class="cover-bg-scrim"></div>
+        </div>
+
+        <div class="cover-reel-ui" id="cover-reel-ui" aria-label="Cover video controls">
+          <div class="cover-reel-dots" id="cover-reel-dots"></div>
+          <button class="cover-reel-toggle" id="cover-bg-toggle" type="button" aria-label="Pause or play background video">Pause</button>
+        </div>
+
+        <div class="container hero-stage-box" id="hero-stage-box">
+
+          <!-- STATE A: Pure Standalone Full-Viewport OpenTac Cover -->
+          <div class="hero-cover" id="hero-cover">
+            <span class="cover-tri-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+
+            <button class="cover-brand-trigger" id="cover-enter-brand" type="button" aria-label="Scroll or click to explore OpenTac">
+              <h1 class="cover-title">OpenTac</h1>
+            </button>
+
+            <p class="cover-lead">
+              An open visuo-tactile robotics series uniting sim–real benchmarking, continual tactile memory, and Real2Sim2Real transfer.
+            </p>
+
+            <span class="cover-lab">Fudan University (ITEA / FVL) &middot; Shanghai Key Lab &middot; NeoteAI</span>
+
+            <button class="scroll-cue" id="scroll-cue-btn" type="button">
+              <span>Scroll down to explore</span>
+              <span class="cue-arrow" aria-hidden="true">&darr;</span>
+            </button>
+          </div>
+
+          <!-- STATE B: Expanded Split Left/Right Interactive Studio -->
+          <div class="hero-split" id="hero-split" aria-hidden="true">
+            <div class="split-top-bar">
+              <button class="back-opentac" id="back-to-cover" type="button">
+                <span class="back-arrow">&uarr;</span>
+                <span class="tri-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong>OpenTac</strong>
+              </button>
+
+              <div class="mode-dock" role="tablist" aria-label="Switch OpenTac sub-project">
+                <span class="dock-pill" id="dock-pill" aria-hidden="true"></span>
+                <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-paper="bench">OpenTacBench</button>
+                <button class="mode-tab" type="button" role="tab" aria-selected="false" data-paper="mem">OpenTacMem</button>
+                <button class="mode-tab" type="button" role="tab" aria-selected="false" data-paper="omni">OpenTacOmni</button>
+              </div>
+
+              <span class="lab-tag">Fudan FVL &middot; NeoteAI</span>
+            </div>
+
+            <div class="hero-grid">
+              <!-- Left Dynamic Paper Panel -->
+              <div class="hero-left">
+                <div class="pane-view is-active" data-view="bench">
+                  <h2 class="hero-title is-bench anim-stagger">OpenTac<span>Bench</span></h2>
+                  <p class="hero-lead anim-stagger">
+                    Unified large-scale visuo-tactile dataset and sim–real manipulation benchmark.
+                  </p>
+                  <p class="hero-desc anim-stagger">
+                    Brings together paired simulation and real-world tasks from <strong>OpenViTac</strong> (11 Sim / 8 Real across GelSight, Xense &amp; NeoteAI, <strong>r = 0.967</strong>) and long-horizon dexterous contact tasks from <strong>TouchMem-Bench</strong> (8 Sim / 2 Real), alongside <strong>OpenVTLA</strong> and 11-policy evaluation.
+                  </p>
+                  <div class="hero-cta-row anim-stagger">
+                    <a class="cta-btn is-bench" href="https://fvl-repo.github.io/OpenViTac/" target="_blank" rel="noopener">OpenTacBench Site &nearr;</a>
+                    <a class="cta-btn is-outline" href="https://arxiv.org/pdf/2610.10384v1" target="_blank" rel="noopener">Paper</a>
+                    <a class="cta-btn is-outline" href="https://github.com/FVL-Repo/OpenViTac" target="_blank" rel="noopener">GitHub</a>
+                    <a class="cta-btn is-outline" href="https://huggingface.co/datasets/FVL-Lab/OpenViTac" target="_blank" rel="noopener">Dataset</a>
+                  </div>
+                </div>
+
+                <div class="pane-view" data-view="mem">
+                  <h2 class="hero-title is-mem anim-stagger">OpenTac<span>Mem</span></h2>
+                  <p class="hero-lead anim-stagger">
+                    Queryable 7D physical features and online-verified tactile memory for embodied coding agents.
+                  </p>
+                  <p class="hero-desc anim-stagger">
+                    Encodes raw optical touch into compact physical measurements, compresses episodes into situation-keyed contact records and <em>Sense · Act · Place</em> skills, and transfers frozen skills zero-shot onto <strong>OpenTacBench</strong> tasks at <strong>81&times; fewer VLM tokens</strong>.
+                  </p>
+                  <div class="hero-cta-row anim-stagger">
+                    <a class="cta-btn is-mem" href="https://flyingc2004.github.io/TouchMem/" target="_blank" rel="noopener">OpenTacMem Site &nearr;</a>
+                    <a class="cta-btn is-outline" href="https://arxiv.org/pdf/2612.01109" target="_blank" rel="noopener">Paper</a>
+                    <a class="cta-btn is-outline" href="https://github.com/FVL-Repo/TouchMem" target="_blank" rel="noopener">GitHub</a>
+                    <a class="cta-btn is-outline" href="https://arxiv.org/abs/2612.01109" target="_blank" rel="noopener">arXiv</a>
+                  </div>
+                </div>
+
+                <div class="pane-view" data-view="omni">
+                  <h2 class="hero-title is-omni anim-stagger">OpenTac<span>Omni</span></h2>
+                  <p class="hero-lead anim-stagger">
+                    Closing the Real-to-Sim-to-Real visuo-tactile loop across objects, sensors, and embodiments.
+                  </p>
+                  <p class="hero-desc anim-stagger">
+                    In preparation: extends OpenTac's aligned digital-cousin pipeline into a full <strong>Real2Sim2Real</strong> framework—reconstructing real-world geometry and contact physics into scalable simulation so visuo-tactile skills transfer back to physical robots with minimal real-world data.
+                  </p>
+                  <div class="hero-cta-row anim-stagger">
+                    <span class="cta-btn is-omni-soft">In Preparation &middot; Paper &amp; Code Coming Soon</span>
+                    <a class="cta-btn is-outline" href="#framework">See Roadmap &darr;</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Light Studio Media Showcase -->
+              <div class="studio-showcase" id="studio-showcase">
+                <div class="studio-bar">
+                  <div class="studio-status">
+                    <span class="studio-badge" id="cinema-badge">OpenTacBench</span>
+                    <strong class="studio-task" id="cinema-task">Fragile Chip</strong>
+                  </div>
+                  <button class="studio-toggle" id="video-toggle" type="button" aria-label="Pause or play clip">Pause</button>
+                </div>
+
+                <div class="studio-viewport" id="studio-viewport">
+                  <video id="stage-player" muted loop playsinline preload="metadata"
+                    src="https://fvl-repo.github.io/OpenViTac/assets/demos/real/grasp_chips/standard/success/demo.mp4"
+                    poster="https://fvl-repo.github.io/OpenViTac/assets/demos/real/grasp_chips/standard/success/poster.webp"></video>
+                  <img id="stage-image" class="stage-image" src="" alt="" hidden>
+                </div>
+
+                <div class="studio-dock" id="cinema-dock" role="tablist" aria-label="Select demonstration"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 2: Clean 4-Column Unified Ecosystem Scale Strip -->
+    <section class="section band-white scale-band" aria-label="OpenTac unified ecosystem scale">
+      <div class="container">
+        <div class="scale-grid" data-reveal-group>
+          <div class="scale-card reveal">
+            <span class="scale-num" data-count-to="19">19</span>
+            <div class="scale-text">
+              <strong>Unified Manipulation Tasks</strong>
+              <span>11 OpenViTac + 8 TouchMem-Bench across Sim &amp; Real</span>
+            </div>
+          </div>
+          <div class="scale-card reveal">
+            <span class="scale-num" data-count-to="3.0" data-count-suffix="M+" data-count-decimals="1">3.0M+</span>
+            <div class="scale-text">
+              <strong>Visuo-Tactile Frames</strong>
+              <span>3,700 sim &amp; real demonstrations per sensor config</span>
+            </div>
+          </div>
+          <div class="scale-card reveal">
+            <span class="scale-num">3 &times; 3</span>
+            <div class="scale-text">
+              <strong>Sensors &amp; End-Effectors</strong>
+              <span>GelSight · Xense · NeoteAI &times; Franka · Robotiq · Shadow</span>
+            </div>
+          </div>
+          <div class="scale-card reveal">
+            <span class="scale-num" data-count-to="3" data-count-pad="2">03</span>
+            <div class="scale-text">
+              <strong>OpenTac Series Pillars</strong>
+              <span>Bench (Data) &middot; Mem (Memory) &middot; Omni (Real2Sim2Real)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 3: 3-Column Extensible Series Architecture -->
+    <section id="framework" class="section band-wash" aria-labelledby="framework-title">
+      <div class="container">
+        <div class="sec-head reveal">
+          <h2 id="framework-title">The OpenTac Series</h2>
+          <p>Three connected layers built on a common visuo-tactile hardware and TacEx / Isaac Sim stack—designed to expand cleanly as new works join the series.</p>
+        </div>
+
+        <div class="series-grid" data-reveal-group>
+          <article class="series-card is-bench reveal">
+            <div class="series-head">
+              <h3>OpenTac<span>Bench</span></h3>
+              <a href="https://fvl-repo.github.io/OpenViTac/" target="_blank" rel="noopener">Site &nearr;</a>
+            </div>
+            <p class="series-role">Unified Dataset, Multi-Sensor Benchmark &amp; OpenVTLA</p>
+            <p class="series-copy">
+              Consolidates paired real–sim tasks (OpenViTac) and long-horizon dexterous contact tasks (TouchMem-Bench) into one 19-task benchmark spanning Property Perception, Fragility-Aware, Contact-Rich, and Precision control, plus <strong>OpenVTLA</strong> and sim–real co-training.
+            </p>
+            <figure class="fig-box zoom-trigger" data-zoom-src="assets/bench/teaser-800.webp" data-zoom-caption="OpenTacBench: Paired sim-and-real benchmark across 4 tactile capabilities, 3 optical sensors, and 11 evaluated policies.">
+              <img src="assets/bench/teaser-800.webp" alt="OpenTacBench overview diagram" loading="lazy">
+              <figcaption>Sim–Real Dataset &amp; Multi-Sensor Suite</figcaption>
+            </figure>
+            <div class="series-foot">
+              <span><strong>3,700</strong> demos / sensor</span>
+              <span><strong>68.7%</strong> OpenVTLA Sim</span>
+            </div>
+          </article>
+
+          <article class="series-card is-mem reveal">
+            <div class="series-head">
+              <h3>OpenTac<span>Mem</span></h3>
+              <a href="https://flyingc2004.github.io/TouchMem/" target="_blank" rel="noopener">Site &nearr;</a>
+            </div>
+            <p class="series-role">7D Physical Features &amp; Continual Tactile Memory</p>
+            <p class="series-copy">
+              Equips embodied coding agents (CaP-X) with compact 7D physical features, situation-keyed contact records, and measurement-verified <em>Sense · Act · Place</em> skills—enabling cross-episode self-improvement and zero-demo skill transfer onto OpenTacBench tasks.
+            </p>
+            <figure class="fig-box zoom-trigger" data-zoom-src="assets/mem/figure-2.png" data-zoom-caption="OpenTacMem (TouchMem): Acquire 7D physical features, remember keyed records & verified skills, and reuse with live touch checks.">
+              <img src="assets/mem/figure-2.png" alt="OpenTacMem architecture loop" loading="lazy">
+              <figcaption>Acquire &rarr; Remember &rarr; Reuse Loop</figcaption>
+            </figure>
+            <div class="series-foot">
+              <span><strong>86.3%</strong> 7D Feature SR</span>
+              <span><strong>81&times;</strong> fewer tokens</span>
+            </div>
+          </article>
+
+          <article id="omni-card" class="series-card is-omni reveal">
+            <div class="series-head">
+              <h3>OpenTac<span>Omni</span></h3>
+              <span class="omni-pill">Coming Soon</span>
+            </div>
+            <p class="series-role">Closed-Loop Real2Sim2Real Visuo-Tactile Transfer</p>
+            <p class="series-copy">
+              Upcoming release closing the bidirectional <strong>Real &rarr; Sim &rarr; Real</strong> loop: reconstructing real physical assets, material compliance, and optical tactile responses into scalable simulation for robust policy deployment back to physical hardware.
+            </p>
+            <figure class="fig-box zoom-trigger" data-zoom-src="assets/bench/real_sim_alignment-800.webp" data-zoom-caption="OpenTacOmni (Preview): Building upon OpenTac's asset-level Real-Sim alignment toward closed-loop Real2Sim2Real transfer.">
+              <img src="assets/bench/real_sim_alignment-800.webp" alt="Real-to-Sim alignment foundation for OpenTacOmni" loading="lazy">
+              <figcaption>Real &rarr; Sim &rarr; Real Pipeline (Preview)</figcaption>
+            </figure>
+            <div class="series-foot">
+              <span><strong>Real2Sim2Real</strong></span>
+              <span>Paper &amp; Code TBA</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="stack-flow reveal" aria-label="How the OpenTac layers connect">
+          <div class="flow-step is-bench">
+            <strong>OpenTacBench</strong>
+            <span>Unified 19-Task Sim–Real Dataset &amp; VTLA Policies</span>
+          </div>
+          <span class="flow-link" aria-hidden="true">&harr;</span>
+          <div class="flow-step is-mem">
+            <strong>OpenTacMem</strong>
+            <span>Physical Features, Continual Memory &amp; Zero-Demo Transfer</span>
+          </div>
+          <span class="flow-link" aria-hidden="true">&harr;</span>
+          <div class="flow-step is-omni">
+            <strong>OpenTacOmni</strong>
+            <span>Real2Sim2Real Scaling &amp; Physical Deployment (Upcoming)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 4: 4-Column Core Findings -->
+    <section id="highlights" class="section band-white" aria-labelledby="highlights-title">
+      <div class="container">
+        <div class="sec-head reveal">
+          <h2 id="highlights-title">Key Empirical Findings</h2>
+          <p>Core takeaways established across OpenTacBench and OpenTacMem evaluations.</p>
+        </div>
+
+        <div class="grid-four" data-reveal-group>
+          <article class="finding-card is-bench reveal">
+            <h3>Sim–Real Ranking Consistency</h3>
+            <p>Paired multi-sensor tasks across GelSight, Xense, and NeoteAI achieve <strong>Pearson r = 0.967</strong> (MMRV = 0.006) between simulation and real-world policy scores.</p>
+          </article>
+          <article class="finding-card is-bench reveal">
+            <h3>Early Temporal Tactile Fusion</h3>
+            <p>Encoding 4-frame tactile history with <strong>AnyTouch 2</strong> and concatenating tokens at VLM input outperforms FiLM, action conditioning, and late refinement.</p>
+          </article>
+          <article class="finding-card is-bench reveal">
+            <h3>Co-Training &amp; Lighting Invariance</h3>
+            <p>Adding 500 diversified simulated demos to 100 real demos boosts real success by <strong>+15–20 pp</strong> and preserves gear assembly performance under lighting shifts.</p>
+          </article>
+          <article class="finding-card is-mem reveal">
+            <h3>Grounded Features &amp; Zero-Demo Transfer</h3>
+            <p>7D physical features unlock closed-loop contact control (<strong>0% &rarr; 88.3%</strong>), and verified skills transfer zero-shot onto OpenTacBench at <strong>81&times; fewer tokens</strong>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 5: VLA-Pro Style 3-Column Animated Quantitative Results -->
+    <section id="results" class="section band-wash" aria-labelledby="results-title">
+      <div class="container">
+        <div class="sec-head reveal">
+          <h2 id="results-title">Quantitative Results</h2>
+          <p>Each benchmark protocol is presented with its own baselines so metrics are directly comparable within context.</p>
+        </div>
+
+        <div class="results-grid" id="results-grid" data-reveal-group>
+          <article class="result-col reveal">
+            <div class="res-head">
+              <h3>OpenTacBench Leaderboard</h3>
+              <p>11 single-task policies on 11 Sim &amp; 8 Real tasks (%)</p>
+            </div>
+            <div class="bar-chart" aria-label="Simulation policy leaderboard">
+              <div class="bar-row accent-bench"><span>OpenVTLA (Ours)</span><div><b style="--w:68.7%"></b></div><em>68.7</em></div>
+              <div class="bar-row"><span>FTP-1 (VTLA)</span><div><b style="--w:61.2%"></b></div><em>61.2</em></div>
+              <div class="bar-row"><span>InternVLA-A1.5</span><div><b style="--w:51.5%"></b></div><em>51.5</em></div>
+              <div class="bar-row"><span>&pi;<sub>0.5</sub> (VLA)</span><div><b style="--w:48.6%"></b></div><em>48.6</em></div>
+              <div class="bar-row"><span>Lingbot-VLA-2</span><div><b style="--w:45.4%"></b></div><em>45.4</em></div>
+              <div class="bar-row"><span>FastWAM (WAM)</span><div><b style="--w:37.4%"></b></div><em>37.4</em></div>
+            </div>
+            <table class="mini-table">
+              <thead><tr><th>Policy</th><th>Sim (11)</th><th>Real (8)</th><th>Family</th></tr></thead>
+              <tbody>
+                <tr><td>OpenVTLA</td><td><strong>68.7</strong></td><td><strong>54.6</strong></td><td>VTLA</td></tr>
+                <tr><td>FTP-1</td><td>61.2</td><td>51.9</td><td>VTLA</td></tr>
+                <tr><td>InternVLA-A1.5</td><td>51.5</td><td>43.1</td><td>VLA</td></tr>
+                <tr class="hi-bench"><td>Sim–Real Match</td><td colspan="2">Pearson r = 0.967</td><td>MMRV 0.006</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="result-col reveal">
+            <div class="res-head">
+              <h3>VLA Fusion &amp; Co-Training</h3>
+              <p>Tactile integration on &pi;<sub>0.5</sub> &amp; real lighting robustness</p>
+            </div>
+            <div class="bar-chart" aria-label="VLA tactile integration comparison">
+              <div class="bar-row accent-bench"><span>Token Concat</span><div><b style="--w:68.7%"></b></div><em>68.7</em></div>
+              <div class="bar-row"><span>Tactile Expert</span><div><b style="--w:61.2%"></b></div><em>61.2</em></div>
+              <div class="bar-row"><span>FiLM Modulation</span><div><b style="--w:56.5%"></b></div><em>56.5</em></div>
+              <div class="bar-row"><span>Action Refine</span><div><b style="--w:50.4%"></b></div><em>50.4</em></div>
+              <div class="bar-row"><span>Action Cond.</span><div><b style="--w:48.6%"></b></div><em>48.6</em></div>
+              <div class="bar-row"><span>No History (1-fr)</span><div><b style="--w:58.4%"></b></div><em>58.4</em></div>
+            </div>
+            <table class="mini-table">
+              <thead><tr><th>Co-Training (20 trials)</th><th>0 Sim</th><th>+500 Sim</th><th>Perturb</th></tr></thead>
+              <tbody>
+                <tr><td>&pi;<sub>0.5</sub> (Insert USB)</td><td>15%</td><td>40%</td><td>0%&rarr;20%</td></tr>
+                <tr><td>OpenVTLA (USB)</td><td>20%</td><td><strong>40%</strong></td><td>10%&rarr;<strong>30%</strong></td></tr>
+                <tr><td>OpenVTLA (Gear)</td><td>50%</td><td><strong>60%</strong></td><td>50%&rarr;<strong>60%</strong></td></tr>
+                <tr class="hi-bench"><td>Encoder Ranking</td><td colspan="2">AnyTouch 2 &gt; Sparsh</td><td>68.7 vs 64.7</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="result-col reveal">
+            <div class="res-head">
+              <h3>OpenTacMem &amp; Transfer</h3>
+              <p>7D features, 30-seed memory &amp; zero-demo transfer (%)</p>
+            </div>
+            <div class="bar-chart" aria-label="OpenTacMem representation and memory results">
+              <div class="bar-row accent-mem"><span>Zero-Demo Trans.</span><div><b style="--w:86.7%"></b></div><em>86.7</em></div>
+              <div class="bar-row accent-mem"><span>7D Physical (Ours)</span><div><b style="--w:86.3%"></b></div><em>86.3</em></div>
+              <div class="bar-row accent-mem"><span>Real Bulb (Xense)</span><div><b style="--w:80.0%"></b></div><em>80.0</em></div>
+              <div class="bar-row accent-mem"><span>Memory (30 Seeds)</span><div><b style="--w:77.5%"></b></div><em>77.5</em></div>
+              <div class="bar-row"><span>Vanilla Skill Lib.</span><div><b style="--w:68.3%"></b></div><em>68.3</em></div>
+              <div class="bar-row"><span>SkillOpt / Text</span><div><b style="--w:45.4%"></b></div><em>45.4 / 20</em></div>
+            </div>
+            <table class="mini-table">
+              <thead><tr><th>Evaluation</th><th>Best Base</th><th>Ours</th><th>Delta</th></tr></thead>
+              <tbody>
+                <tr><td>Contact-Guided (4)</td><td>0.0%</td><td><strong>88.3%</strong></td><td>+88.3 pp</td></tr>
+                <tr><td>4-Task (B<sub>0</sub> &rarr; S30)</td><td>45.0%</td><td><strong>75.0%</strong></td><td>+30.0 pp</td></tr>
+                <tr><td>Real Bulb Tightening</td><td>25.0%</td><td><strong>80.0%</strong></td><td>+55.0 pp</td></tr>
+                <tr class="hi-mem"><td>Transfer Tokens</td><td>983k</td><td><strong>12.1k</strong></td><td>81&times;&darr;</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+
+        <div class="grid-three" data-reveal-group>
+          <article class="takeaway-card reveal">
+            <h3>Dynamics Drive Contact Policies</h3>
+            <p>Replacing 4-frame tactile history with repeated static frames drops OpenVTLA by 10.3 pp (68.7% &rarr; 58.4%), proving temporal deformation cues are vital.</p>
+          </article>
+          <article class="takeaway-card reveal">
+            <h3>Measurement Grounding Stops Collapse</h3>
+            <p>Text-only skill editing (SkillOpt) drops 22.9% below a vanilla skill library, while measurement-backed skills grow steadily from 17.5% to 75.0% across 30 episodes.</p>
+          </article>
+          <article class="takeaway-card reveal">
+            <h3>Toward Closed-Loop Real2Sim2Real</h3>
+            <p>Combining OpenTacBench's asset-aligned sim–real data and OpenTacMem's transferable physical skills lays the groundwork for OpenTacOmni's full Real2Sim2Real loop.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 6: 3-Column Extensible Open-Source Ecosystem -->
+    <section id="resources" class="section band-white" aria-labelledby="res-title">
+      <div class="container">
+        <div class="sec-head reveal">
+          <h2 id="res-title">Open-Source Ecosystem</h2>
+          <p>Direct access to standalone project pages, datasets, simulation suites, and code repositories.</p>
+        </div>
+
+        <div class="resource-trio" data-reveal-group>
+          <article class="res-box is-bench reveal">
+            <div class="res-box-head">
+              <h3>OpenTac<span>Bench</span></h3>
+              <a class="res-primary is-bench" href="https://fvl-repo.github.io/OpenViTac/" target="_blank" rel="noopener">Site &nearr;</a>
+            </div>
+            <p>Paired sim–real task explorer, 11-policy benchmark tables, Isaac Sim + TacEx environments, and multi-sensor datasets.</p>
+            <div class="res-links">
+              <a href="https://arxiv.org/pdf/2610.10384v1" target="_blank" rel="noopener"><img src="assets/icons/arxiv.svg" alt="" width="15" height="15"><span>Paper</span></a>
+              <a href="https://github.com/FVL-Repo/OpenViTac" target="_blank" rel="noopener"><img src="assets/icons/github.svg" alt="" width="15" height="15"><span>GitHub</span></a>
+              <a href="https://huggingface.co/datasets/FVL-Lab/OpenViTac" target="_blank" rel="noopener"><img src="assets/icons/huggingface.svg" alt="" width="15" height="15"><span>Hugging Face</span></a>
+              <a href="https://www.modelscope.cn/datasets/FVLRepo/OpenViTac" target="_blank" rel="noopener"><img src="assets/icons/modelscope.svg" alt="" width="15" height="15"><span>ModelScope</span></a>
+            </div>
+          </article>
+
+          <article class="res-box is-mem reveal">
+            <div class="res-box-head">
+              <h3>OpenTac<span>Mem</span></h3>
+              <a class="res-primary is-mem" href="https://flyingc2004.github.io/TouchMem/" target="_blank" rel="noopener">Site &nearr;</a>
+            </div>
+            <p>TouchMem-Bench task videos, real-robot Xense experiments, 7D tactile extractor, and CaP-X tactile memory harness.</p>
+            <div class="res-links">
+              <a href="https://arxiv.org/pdf/2612.01109" target="_blank" rel="noopener"><img src="assets/icons/arxiv.svg" alt="" width="15" height="15"><span>Paper</span></a>
+              <a href="https://github.com/FVL-Repo/TouchMem" target="_blank" rel="noopener"><img src="assets/icons/github.svg" alt="" width="15" height="15"><span>GitHub</span></a>
+              <a href="https://arxiv.org/abs/2612.01109" target="_blank" rel="noopener"><span>arXiv</span></a>
+            </div>
+          </article>
+
+          <article class="res-box is-omni reveal">
+            <div class="res-box-head">
+              <h3>OpenTac<span>Omni</span></h3>
+              <span class="omni-pill">Coming Soon</span>
+            </div>
+            <p>Closed-loop Real2Sim2Real visuo-tactile reconstruction, simulation scaling, and cross-embodiment deployment suite.</p>
+            <div class="res-links is-muted">
+              <span class="res-slot">Paper · TBA</span>
+              <span class="res-slot">Code · TBA</span>
+              <span class="res-slot">Project Page · TBA</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 7: Clean Light BibTeX -->
+    <section id="citation" class="section band-wash" aria-labelledby="cite-title">
+      <div class="container narrow reveal">
+        <h2 id="cite-title" class="cite-heading">Citation</h2>
+        <div class="bib-card">
+          <div class="bib-toolbar">
+            <div class="bib-tabs" role="tablist" aria-label="Select citation">
+              <button class="bib-tab is-active" type="button" data-bib="both">Cite Both</button>
+              <button class="bib-tab" type="button" data-bib="bench">OpenTacBench (OpenViTac)</button>
+              <button class="bib-tab" type="button" data-bib="mem">OpenTacMem (TouchMem)</button>
+            </div>
+            <button class="bib-copy" id="bib-copy" type="button">Copy</button>
+          </div>
+          <pre tabindex="0"><code id="bib-code"></code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>OpenTac</strong> &middot; Institute of Trustworthy Embodied AI, Fudan University &middot; Shanghai Key Lab of Multimodal Embodied AI &middot; NeoteAI</span>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Figure Zoom Lightbox -->
+  <dialog class="zoom-modal" id="zoom-modal" aria-label="Zoomed figure">
+    <div class="zoom-inner">
+      <button class="zoom-close" id="zoom-close" type="button">&times; Close</button>
+      <img id="zoom-img" src="" alt="">
+      <p id="zoom-cap"></p>
+    </div>
+  </dialog>
+</body>
+</html>
