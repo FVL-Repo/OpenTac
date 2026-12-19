@@ -553,7 +553,7 @@
     { name: 'Hardness Classify', vt: 90, v: 70, vtla: 99, tag: 'Touch +20', tagKind: 'frontier' },
     { name: 'Roughness Classify', vt: 100, v: 100, vtla: 100 },
     { name: 'Roughness Regrasp', vt: 100, v: 100, vtla: 90 },
-    { name: 'Empty-Can Select', vt: 50, v: 70, vtla: 73, tag: 'RUA 83.3%', tagKind: 'mem' },
+    { name: 'Empty-Can Select', vt: 50, v: 70, vtla: 73, tag: 'TouchMem 83.3%', tagKind: 'mem' },
     { name: 'Grasp Chip', vt: 100, v: 100, vtla: 69 },
     { name: 'Gear Assembly', vt: 80, v: 80, vtla: 91 },
     { name: 'Pull Drawer', vt: 100, v: 100, vtla: 99 },
@@ -684,7 +684,7 @@
         <strong>Precision &uarr; &middot; Latent Touch &darr;</strong>
         <p>Astra leads USB &amp; Block, but trails on Weight (40%) &amp; Empty-Can (50%).</p>
       </div>
-      <button class="arena-jump" type="button">Back to Tactile RUA &rarr;</button>
+      <button class="arena-jump" type="button">Back to TouchMem (RUA) &rarr;</button>
     `;
     insight.querySelector('.arena-jump')?.addEventListener('click', () => switchArena('rua'));
     frag.appendChild(insight);

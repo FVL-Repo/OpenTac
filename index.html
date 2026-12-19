@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenTac — Unified Visuo-Tactile Robotics Research Series</title>
-  <meta name="description" content="OpenTac is an open visuo-tactile robotics series combining OpenTacBench (sim-and-real dataset & benchmark), OpenTacMem (tactile Robot-Use Agent with contact memory), and OpenTacOmni (Real2Sim2Real).">
+  <meta name="description" content="OpenTac is an open visuo-tactile robotics series combining OpenTacBench (OpenViTac & OpenVTLA), OpenTacMem (TouchMem tactile Robot-Use Agent), and OpenTacOmni (Real2Sim2Real).">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=14">
-  <script src="site.js?v=14" defer></script>
+  <link rel="stylesheet" href="styles.css?v=15">
+  <script src="site.js?v=15" defer></script>
 </head>
 <body id="top">
   <!-- Sticky Neutral Header -->
@@ -121,7 +121,7 @@
                     Tactile Robot-Use Agent with 7D physical features and online-verified skill memory.
                   </p>
                   <p class="hero-desc anim-stagger">
-                    Encodes raw optical touch into compact physical measurements, compresses episodes into situation-keyed contact records and <em>Sense · Act · Place</em> skills, and transfers frozen skills zero-shot onto <strong>OpenTacBench</strong> tasks at <strong>81&times; fewer VLM tokens</strong>.
+                    <strong>TouchMem</strong> encodes raw optical touch into compact physical measurements, compresses episodes into situation-keyed contact records and <em>Sense · Act · Place</em> skills, and transfers frozen skills zero-shot onto <strong>OpenTacBench</strong> tasks at <strong>81&times; fewer VLM tokens</strong>.
                   </p>
                   <div class="hero-cta-row anim-stagger">
                     <a class="cta-btn is-mem" href="https://flyingc2004.github.io/TouchMem/" target="_blank" rel="noopener">OpenTacMem Site &nearr;</a>
@@ -240,9 +240,9 @@
               <h3>OpenTac<span>Mem</span></h3>
               <a href="https://flyingc2004.github.io/TouchMem/" target="_blank" rel="noopener">Site &nearr;</a>
             </div>
-            <p class="series-role">7D Physical Features &amp; Continual Tactile Memory</p>
+            <p class="series-role">TouchMem &middot; 7D Physical Features &amp; Tactile Memory</p>
             <p class="series-copy">
-              Equips tactile Robot-Use Agents (Claude Code + CaP-X) with compact 7D physical features, situation-keyed contact records, and measurement-verified <em>Sense · Act · Place</em> skills—enabling cross-episode self-improvement and zero-demo transfer onto OpenTacBench tasks.
+              <strong>TouchMem</strong> equips tactile Robot-Use Agents (Claude Code + CaP-X) with compact 7D physical features, situation-keyed contact records, and measurement-verified <em>Sense · Act · Place</em> skills—enabling cross-episode self-improvement and zero-demo transfer onto OpenTacBench tasks.
             </p>
             <figure class="fig-box zoom-trigger" data-zoom-src="assets/mem/figure-2.png" data-zoom-caption="OpenTacMem (TouchMem): Acquire 7D physical features, remember keyed records & verified skills, and reuse with live touch checks.">
               <img src="assets/mem/figure-2.png" alt="OpenTacMem architecture loop" loading="lazy">
@@ -316,7 +316,7 @@
           </article>
           <article class="finding-card is-mem reveal">
             <h3>Tactile RUA Efficiency</h3>
-            <p>7D physical features unlock contact control (<strong>0% &rarr; 88.3%</strong>) and let OpenTacMem beat direct GPT-6 Astra on Can Select at <strong>81&times; fewer tokens</strong>.</p>
+            <p>7D physical features unlock contact control (<strong>0% &rarr; 88.3%</strong>) and let <strong>TouchMem</strong> beat direct GPT-6 Astra on Can Select at <strong>81&times; fewer tokens</strong>.</p>
           </article>
         </div>
       </div>
@@ -381,7 +381,7 @@
 
           <article class="result-col reveal">
             <div class="res-head">
-              <h3>OpenTacMem &amp; Transfer</h3>
+              <h3>TouchMem &amp; Transfer</h3>
               <p>7D features, 30-seed memory &amp; zero-demo transfer (%)</p>
             </div>
             <div class="bar-chart" aria-label="OpenTacMem representation and memory results">
@@ -427,25 +427,25 @@
         <div class="arena-top reveal">
           <div class="sec-head arena-head">
             <h2 id="arena-title">Frontier &amp; Tactile RUA Arena</h2>
-            <p><strong>OpenTacMem is a Tactile RUA</strong>&mdash;beating direct GPT-6 Astra prompting on OpenTacBench.</p>
+            <p><strong>TouchMem is a Tactile RUA</strong>&mdash;beating direct GPT-6 Astra prompting on OpenTacBench.</p>
           </div>
 
           <div class="arena-switch" id="arena-switch" role="tablist" aria-label="Switch Arena view">
             <span class="arena-pill" id="arena-pill" aria-hidden="true"></span>
-            <button class="arena-tab is-active" type="button" role="tab" aria-selected="true" data-arena="rua">Tactile RUA (Ours)</button>
+            <button class="arena-tab is-active" type="button" role="tab" aria-selected="true" data-arena="rua">TouchMem (Tactile RUA)</button>
             <button class="arena-tab" type="button" role="tab" aria-selected="false" data-arena="tactalent">TacTalent &middot; 11 Tasks</button>
           </div>
         </div>
 
         <div class="arena-card reveal" id="arena-card">
-          <!-- VIEW 1 (Default): Tactile RUA (OpenTacMem) vs. Direct Frontier VLM -->
+          <!-- VIEW 1 (Default): Tactile RUA (TouchMem) vs. Direct Frontier VLM -->
           <div class="arena-pane is-active" data-arena-pane="rua">
             <div class="rua-grid">
               <div class="rua-main">
                 <div class="rua-micro-head">External Zero-Demo Transfer &middot; GPT-6 Astra Backbone</div>
 
                 <div class="rua-bars" id="rua-bars" aria-label="Average success rate on external tactile transfer">
-                  <div class="bar-row accent-mem"><span>OpenTacMem (RUA)</span><div><b style="--w:86.7%"></b></div><em>86.7%</em></div>
+                  <div class="bar-row accent-mem"><span>TouchMem (RUA)</span><div><b style="--w:86.7%"></b></div><em>86.7%</em></div>
                   <div class="bar-row accent-frontier"><span>GPT-6 Astra Direct</span><div><b style="--w:75.0%"></b></div><em>75.0%</em></div>
                   <div class="bar-row"><span>FTP-1 (VTLA)</span><div><b style="--w:57.5%"></b></div><em>57.5%</em></div>
                   <div class="bar-row"><span>&pi;<sub>0.5</sub> (VLA)</span><div><b style="--w:53.5%"></b></div><em>53.5%</em></div>
@@ -463,7 +463,7 @@
                   </thead>
                   <tbody>
                     <tr class="hi-mem">
-                      <td>OpenTacMem (Tactile RUA)</td>
+                      <td>TouchMem (Tactile RUA)</td>
                       <td><strong>83.3%</strong></td>
                       <td>90.0%</td>
                       <td><strong>86.7%</strong></td>
