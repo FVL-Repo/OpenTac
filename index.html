@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=11">
-  <script src="site.js?v=11" defer></script>
+  <link rel="stylesheet" href="styles.css?v=12">
+  <script src="site.js?v=12" defer></script>
 </head>
 <body id="top">
   <!-- Sticky Neutral Header -->
@@ -24,6 +24,7 @@
         <a href="#framework">Series</a>
         <a href="#highlights">Findings</a>
         <a href="#results">Results</a>
+        <a href="#arena">Arena</a>
         <a href="#resources">Resources</a>
         <a href="#citation">BibTeX</a>
       </nav>
@@ -65,10 +66,10 @@
             </button>
 
             <p class="cover-lead">
-              An open visuo-tactile robotics series uniting sim–real benchmarking, continual tactile memory, and Real2Sim2Real transfer.
+              An open visuo-tactile robotics series uniting sim–real benchmarking, tactile Robot-Use Agents, and Real2Sim2Real transfer.
             </p>
 
-            <span class="cover-lab">Fudan University (ITEA / FVL) &middot; Shanghai Key Lab &middot; NeoteAI</span>
+            <span class="cover-lab">Fudan University (TEAI / FVL) &middot; Shanghai Key Lab &middot; NeoteAI</span>
 
             <button class="scroll-cue" id="scroll-cue-btn" type="button">
               <span>Scroll down to explore</span>
@@ -92,7 +93,7 @@
                 <button class="mode-tab" type="button" role="tab" aria-selected="false" data-paper="omni">OpenTacOmni</button>
               </div>
 
-              <span class="lab-tag">Fudan FVL &middot; NeoteAI</span>
+              <span class="lab-tag">Fudan TEAI / FVL &middot; NeoteAI</span>
             </div>
 
             <div class="hero-grid">
@@ -117,7 +118,7 @@
                 <div class="pane-view" data-view="mem">
                   <h2 class="hero-title is-mem anim-stagger">OpenTac<span>Mem</span></h2>
                   <p class="hero-lead anim-stagger">
-                    Queryable 7D physical features and online-verified tactile memory for embodied coding agents.
+                    Queryable 7D physical features and online-verified tactile memory for Robot-Use Agents (RUAs).
                   </p>
                   <p class="hero-desc anim-stagger">
                     Encodes raw optical touch into compact physical measurements, compresses episodes into situation-keyed contact records and <em>Sense · Act · Place</em> skills, and transfers frozen skills zero-shot onto <strong>OpenTacBench</strong> tasks at <strong>81&times; fewer VLM tokens</strong>.
@@ -241,7 +242,7 @@
             </div>
             <p class="series-role">7D Physical Features &amp; Continual Tactile Memory</p>
             <p class="series-copy">
-              Equips embodied coding agents (CaP-X) with compact 7D physical features, situation-keyed contact records, and measurement-verified <em>Sense · Act · Place</em> skills—enabling cross-episode self-improvement and zero-demo skill transfer onto OpenTacBench tasks.
+              Equips tactile Robot-Use Agents (Claude Code + CaP-X) with compact 7D physical features, situation-keyed contact records, and measurement-verified <em>Sense · Act · Place</em> skills—enabling cross-episode self-improvement and zero-demo transfer onto OpenTacBench tasks.
             </p>
             <figure class="fig-box zoom-trigger" data-zoom-src="assets/mem/figure-2.png" data-zoom-caption="OpenTacMem (TouchMem): Acquire 7D physical features, remember keyed records & verified skills, and reuse with live touch checks.">
               <img src="assets/mem/figure-2.png" alt="OpenTacMem architecture loop" loading="lazy">
@@ -420,8 +421,147 @@
       </div>
     </section>
 
-    <!-- BAND 6: 3-Column Extensible Open-Source Ecosystem -->
-    <section id="resources" class="section band-white" aria-labelledby="res-title">
+    <!-- BAND 6: Compact Dual-View Frontier & Tactile RUA Arena -->
+    <section id="arena" class="section band-white" aria-labelledby="arena-title">
+      <div class="container">
+        <div class="arena-top reveal">
+          <div class="sec-head arena-head">
+            <h2 id="arena-title">Frontier &amp; Tactile RUA Arena</h2>
+            <p>Comparing native visuo-tactile prompting (<a class="inline-link" href="https://tactalent.github.io" target="_blank" rel="noopener">TacTalent</a>) with specialist VTLAs and measurement-grounded tactile RUAs.</p>
+          </div>
+
+          <div class="arena-switch" role="tablist" aria-label="Switch Arena view">
+            <button class="arena-tab is-active" type="button" role="tab" aria-selected="true" data-arena="tactalent">OpenViTac 11-Task Frontier</button>
+            <button class="arena-tab" type="button" role="tab" aria-selected="false" data-arena="rua">Tactile RUA vs. Direct VLM</button>
+          </div>
+        </div>
+
+        <div class="arena-card reveal" id="arena-card">
+          <!-- VIEW 1: TacTalent GPT-6 Astra on all 11 OpenViTac tasks -->
+          <div class="arena-pane is-active" data-arena-pane="tactalent">
+            <div class="arena-summary-strip">
+              <div class="arena-kpi is-frontier">
+                <span class="arena-kpi-num">81.8%</span>
+                <div>
+                  <strong>GPT-6 Astra (V+T)</strong>
+                  <span>+13.1 pp over OpenVTLA &middot; <a class="inline-link" href="https://arxiv.org/abs/2610.26846" target="_blank" rel="noopener">TacTalent &nearr;</a></span>
+                </div>
+              </div>
+              <div class="arena-kpi is-slate">
+                <span class="arena-kpi-num">80.6%</span>
+                <div>
+                  <strong>GPT-6 Astra (V-only)</strong>
+                  <span>Few-shot closed-loop RoboICL on 11 tasks</span>
+                </div>
+              </div>
+              <div class="arena-kpi is-bench">
+                <span class="arena-kpi-num">68.7%</span>
+                <div>
+                  <strong>OpenVTLA (Specialist)</strong>
+                  <span>Leads Weight (89%) &amp; Empty-Can (73%)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="arena-legend" aria-label="Chart legend">
+              <span><i class="lg-dot is-frontier"></i>GPT-6 Astra V+T (TacTalent)</span>
+              <span><i class="lg-dot is-slate"></i>GPT-6 Astra V-only</span>
+              <span><i class="lg-dot is-bench"></i>OpenVTLA (OpenTacBench)</span>
+            </div>
+
+            <div class="task-arena-grid" id="arena-task-grid"></div>
+
+            <p class="arena-note">
+              External evaluation reported by <strong>TacTalent</strong> (Yang et al., <a class="inline-link" href="https://arxiv.org/abs/2610.26846" target="_blank" rel="noopener">arXiv:2610.26846</a>, <a class="inline-link" href="https://tactalent.github.io" target="_blank" rel="noopener">Site</a>, <a class="inline-link" href="https://github.com/ccyydd/TacTalent" target="_blank" rel="noopener">GitHub</a>): Astra runs 10 sampled seeds per task (30 across 3 shapes for Insert Block v2) with the adjusted Grasp Chip criterion; OpenVTLA reports full OpenViTac simulation splits.
+            </p>
+          </div>
+
+          <!-- VIEW 2: Tactile RUA (OpenTacMem) vs. Direct Frontier VLM (TouchMem Table 3) -->
+          <div class="arena-pane" data-arena-pane="rua">
+            <div class="rua-grid">
+              <div class="rua-main">
+                <div class="rua-subhead">
+                  <h3>Same Frontier Backbone, Structured Tactile Interface</h3>
+                  <p>Zero-demo transfer on external benchmarks (OpenViTac Empty-Can Select &amp; UniVTAC Lift Can) comparing direct GPT-6 Astra prompting against OpenTacMem&rsquo;s tactile RUA.</p>
+                </div>
+
+                <div class="rua-bars" id="rua-bars" aria-label="Average success rate on external tactile transfer">
+                  <div class="bar-row accent-mem"><span>OpenTacMem (RUA)</span><div><b style="--w:86.7%"></b></div><em>86.7%</em></div>
+                  <div class="bar-row accent-frontier"><span>GPT-6 Astra Direct</span><div><b style="--w:75.0%"></b></div><em>75.0%</em></div>
+                  <div class="bar-row"><span>FTP-1 (VTLA)</span><div><b style="--w:57.5%"></b></div><em>57.5%</em></div>
+                  <div class="bar-row"><span>&pi;<sub>0.5</sub> (VLA)</span><div><b style="--w:53.5%"></b></div><em>53.5%</em></div>
+                </div>
+
+                <table class="mini-table rua-table">
+                  <thead>
+                    <tr>
+                      <th>Method</th>
+                      <th>Paradigm</th>
+                      <th>Can Select</th>
+                      <th>Lift Can</th>
+                      <th>Avg.</th>
+                      <th>Tokens</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="hi-mem">
+                      <td>OpenTacMem (Ours)</td>
+                      <td>Tactile RUA</td>
+                      <td><strong>83.3%</strong></td>
+                      <td>90.0%</td>
+                      <td><strong>86.7%</strong></td>
+                      <td><strong>12.1k</strong></td>
+                    </tr>
+                    <tr class="hi-frontier">
+                      <td>GPT-6 Astra Direct</td>
+                      <td>TacTalent V+T</td>
+                      <td>50.0%</td>
+                      <td><strong>100.0%</strong></td>
+                      <td>75.0%</td>
+                      <td>983k</td>
+                    </tr>
+                    <tr>
+                      <td>FTP-1</td>
+                      <td>Fine-tuned VTLA</td>
+                      <td>50.0%</td>
+                      <td>65.0%</td>
+                      <td>57.5%</td>
+                      <td>&mdash;</td>
+                    </tr>
+                    <tr>
+                      <td>&pi;<sub>0.5</sub></td>
+                      <td>Fine-tuned VLA</td>
+                      <td>48.0%</td>
+                      <td>59.0%</td>
+                      <td>53.5%</td>
+                      <td>&mdash;</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="rua-highlights">
+                <article class="rua-stat is-mem">
+                  <strong>+33.3 pp</strong>
+                  <span>Higher on OpenViTac Empty-Can Select (50.0% &rarr; 83.3%) via frozen zero-demo skill transfer.</span>
+                </article>
+                <article class="rua-stat is-mem">
+                  <strong>81&times; fewer tokens</strong>
+                  <span>12.1k vs. 983k tokens by querying 7D physical contact measurements instead of raw image loops.</span>
+                </article>
+                <article class="rua-stat is-neutral">
+                  <strong>Non-Oracle Contact RUA</strong>
+                  <span>Runs inside Claude Code + CaP-X without simulator success verifiers or ground-truth physical labels.</span>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 7: 3-Column Extensible Open-Source Ecosystem -->
+    <section id="resources" class="section band-wash" aria-labelledby="res-title">
       <div class="container">
         <div class="sec-head reveal">
           <h2 id="res-title">Open-Source Ecosystem</h2>
@@ -472,8 +612,8 @@
       </div>
     </section>
 
-    <!-- BAND 7: Clean Light BibTeX -->
-    <section id="citation" class="section band-wash" aria-labelledby="cite-title">
+    <!-- BAND 8: Clean Light BibTeX -->
+    <section id="citation" class="section band-white" aria-labelledby="cite-title">
       <div class="container narrow reveal">
         <h2 id="cite-title" class="cite-heading">Citation</h2>
         <div class="bib-card">
@@ -493,7 +633,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span><strong>OpenTac</strong> &middot; Institute of Trustworthy Embodied AI, Fudan University &middot; Shanghai Key Lab of Multimodal Embodied AI &middot; NeoteAI</span>
+      <span><strong>OpenTac</strong> &middot; Institute of Trustworthy Embodied AI (TEAI), Fudan University &middot; Shanghai Key Lab of Multimodal Embodied AI &middot; NeoteAI</span>
       <a href="#top">Back to top &uarr;</a>
     </div>
   </footer>

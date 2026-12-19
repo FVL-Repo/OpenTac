@@ -545,6 +545,93 @@
   } else {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'));
     document.getElementById('results-grid')?.classList.add('bars-animated');
+    document.getElementById('arena-card')?.classList.add('bars-animated');
+  }
+
+  // 3b. Frontier & Tactile RUA Arena (TacTalent 11-Task OpenViTac + Dual-View Switcher)
+  const TACTALENT_TASKS = [
+    { name: 'Weight Classify', vt: 40, v: 50, vtla: 89, tag: 'OpenVTLA +49', tagKind: 'bench' },
+    { name: 'Hardness Classify', vt: 90, v: 70, vtla: 99, tag: 'Touch +20', tagKind: 'frontier' },
+    { name: 'Roughness Classify', vt: 100, v: 100, vtla: 100 },
+    { name: 'Roughness Regrasp', vt: 100, v: 100, vtla: 90 },
+    { name: 'Empty-Can Select', vt: 50, v: 70, vtla: 73, tag: 'OpenVTLA +23', tagKind: 'bench' },
+    { name: 'Grasp Chip', vt: 100, v: 100, vtla: 69 },
+    { name: 'Gear Assembly', vt: 80, v: 80, vtla: 91 },
+    { name: 'Pull Drawer', vt: 100, v: 100, vtla: 99 },
+    { name: 'Insert USB', vt: 100, v: 100, vtla: 27, tag: 'Astra +73', tagKind: 'frontier' },
+    { name: 'Insert Block v1', vt: 70, v: 40, vtla: 11, tag: 'Touch +30', tagKind: 'frontier' },
+    { name: 'Insert Block v2', vt: 70, v: 76.7, vtla: 8 },
+  ];
+
+  const arenaCard = document.getElementById('arena-card');
+  const arenaTaskGrid = document.getElementById('arena-task-grid');
+  const arenaTabs = [...document.querySelectorAll('.arena-tab')];
+  const arenaPanes = [...document.querySelectorAll('[data-arena-pane]')];
+
+  function switchArena(key) {
+    arenaTabs.forEach(t => {
+      const on = t.dataset.arena === key;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+    });
+    arenaPanes.forEach(p => {
+      p.classList.toggle('is-active', p.dataset.arenaPane === key);
+    });
+  }
+
+  arenaTabs.forEach(tab => {
+    tab.addEventListener('click', () => switchArena(tab.dataset.arena));
+  });
+
+  if (arenaTaskGrid) {
+    const frag = document.createDocumentFragment();
+    TACTALENT_TASKS.forEach(task => {
+      const best = Math.max(task.vt, task.v, task.vtla);
+      const cell = document.createElement('article');
+      cell.className = 'task-cell';
+      const deltaHtml = task.tag
+        ? `<span class="task-delta is-${task.tagKind}">${task.tag}</span>`
+        : '';
+      cell.innerHTML = `
+        <div class="task-cell-head">
+          <strong>${task.name}</strong>
+          ${deltaHtml}
+        </div>
+        <div class="task-bars">
+          <div class="tbar is-frontier${task.vt === best ? ' is-best' : ''}"><span>V+T</span><div><b style="--w:${task.vt}%"></b></div><em>${task.vt}</em></div>
+          <div class="tbar is-slate${task.v === best ? ' is-best' : ''}"><span>V</span><div><b style="--w:${task.v}%"></b></div><em>${task.v}</em></div>
+          <div class="tbar is-bench${task.vtla === best ? ' is-best' : ''}"><span>VTLA</span><div><b style="--w:${task.vtla}%"></b></div><em>${task.vtla}</em></div>
+        </div>
+      `;
+      frag.appendChild(cell);
+    });
+
+    const insight = document.createElement('article');
+    insight.className = 'task-cell is-insight';
+    insight.innerHTML = `
+      <div>
+        <strong>Precision Gains vs. Latent Touch</strong>
+        <p>GPT-6 Astra lifts precision insertion (USB 27&rarr;100%, Block v1 11&rarr;70%), yet latent physical probing (Weight 40% vs. 89%, Empty-Can 50% vs. 73%) exposes raw-image limits.</p>
+      </div>
+      <button class="arena-jump" type="button">Compare Tactile RUA &rarr;</button>
+    `;
+    insight.querySelector('.arena-jump')?.addEventListener('click', () => switchArena('rua'));
+    frag.appendChild(insight);
+    arenaTaskGrid.appendChild(frag);
+  }
+
+  if (arenaCard && 'IntersectionObserver' in window && !motion.matches) {
+    const arenaObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          arenaCard.classList.add('bars-animated');
+          arenaObs.unobserve(arenaCard);
+        }
+      });
+    }, { threshold: 0.14 });
+    arenaObs.observe(arenaCard);
+  } else {
+    arenaCard?.classList.add('bars-animated');
   }
 
   // 4. Scroll-spy on sticky header links

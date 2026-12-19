@@ -1,6 +1,6 @@
 # OpenTac Ecosystem Portal
 
-Standalone series website for the **OpenTac** visuo-tactile robotics ecosystem (**Fudan University ITEA / FVL · Shanghai Key Lab of Multimodal Embodied AI · NeoteAI**), built to expand cleanly across current and upcoming releases without modifying any standalone paper website:
+Standalone series website for the **OpenTac** visuo-tactile robotics ecosystem (**Fudan University TEAI / FVL · Shanghai Key Lab of Multimodal Embodied AI · NeoteAI**), built to expand cleanly across current and upcoming releases without modifying any standalone paper website:
 
 1. **OpenTacBench** (*OpenViTac*, `arXiv:2610.10384`, unifying OpenViTac + TouchMem-Bench into a 19-task dataset & benchmark suite + `OpenVTLA`)
    - Standalone site (untouched): https://fvl-repo.github.io/OpenViTac/
