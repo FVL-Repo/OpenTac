@@ -545,10 +545,9 @@
   } else {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'));
     document.getElementById('results-grid')?.classList.add('bars-animated');
-    document.getElementById('arena-card')?.classList.add('bars-animated');
   }
 
-  // 3b. Frontier & Tactile RUA Arena (TacTalent 11-Task OpenViTac + Dual-View Switcher)
+  // 3b. Frontier & Tactile RUA Arena (Sliding Pill + Choreographed Re-Animation on Scroll & Switch)
   const TACTALENT_TASKS = [
     { name: 'Weight Classify', vt: 40, v: 50, vtla: 89, tag: 'OpenVTLA +49', tagKind: 'bench' },
     { name: 'Hardness Classify', vt: 90, v: 70, vtla: 99, tag: 'Touch +20', tagKind: 'frontier' },
@@ -564,9 +563,72 @@
   ];
 
   const arenaCard = document.getElementById('arena-card');
+  const arenaPill = document.getElementById('arena-pill');
   const arenaTaskGrid = document.getElementById('arena-task-grid');
   const arenaTabs = [...document.querySelectorAll('.arena-tab')];
   const arenaPanes = [...document.querySelectorAll('[data-arena-pane]')];
+  let arenaInView = false;
+
+  function syncArenaPill() {
+    const active = document.querySelector('.arena-tab.is-active');
+    if (!active || !arenaPill) return;
+    arenaPill.style.width = `${active.offsetWidth}px`;
+    arenaPill.style.transform = `translateX(${active.offsetLeft - 4}px)`;
+  }
+
+  function animateArenaCounters(pane) {
+    if (motion.matches || !pane) return;
+    pane.querySelectorAll('[data-arena-count]').forEach(el => {
+      const target = Number(el.dataset.arenaCount);
+      if (Number.isNaN(target)) return;
+      const decimals = Number(el.dataset.decimals || 0);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const duration = 620;
+      const start = performance.now();
+      const token = String(start);
+      el.dataset.animToken = token;
+
+      function frame(now) {
+        if (el.dataset.animToken !== token) return;
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = target * eased;
+        const num = decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
+        el.textContent = `${prefix}${num}${suffix}`;
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  function playArenaPane(pane) {
+    if (!pane) return;
+    if (motion.matches) {
+      pane.classList.add('is-animated');
+      return;
+    }
+    pane.classList.remove('is-animated');
+    pane.querySelectorAll('.arena-stagger').forEach((el, idx) => {
+      el.style.transitionDelay = `${idx * 65}ms`;
+    });
+    pane.querySelectorAll('.task-cell').forEach((el, idx) => {
+      el.style.transitionDelay = `${40 + idx * 28}ms`;
+      el.querySelectorAll('.tbar b').forEach((bar, bIdx) => {
+        bar.style.transitionDelay = `${110 + idx * 24 + bIdx * 35}ms`;
+      });
+    });
+    pane.querySelectorAll('.rua-bars .bar-row b').forEach((bar, idx) => {
+      bar.style.transitionDelay = `${80 + idx * 70}ms`;
+    });
+    void pane.offsetWidth;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        pane.classList.add('is-animated');
+        animateArenaCounters(pane);
+      });
+    });
+  }
 
   function switchArena(key) {
     arenaTabs.forEach(t => {
@@ -574,9 +636,15 @@
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-selected', String(on));
     });
+    syncArenaPill();
+    let activePane = null;
     arenaPanes.forEach(p => {
-      p.classList.toggle('is-active', p.dataset.arenaPane === key);
+      const on = p.dataset.arenaPane === key;
+      p.classList.toggle('is-active', on);
+      if (!on) p.classList.remove('is-animated');
+      else activePane = p;
     });
+    if (activePane) playArenaPane(activePane);
   }
 
   arenaTabs.forEach(tab => {
@@ -613,8 +681,8 @@
     insight.className = 'task-cell is-insight';
     insight.innerHTML = `
       <div>
-        <strong>Precision Gains vs. Latent Touch</strong>
-        <p>GPT-6 Astra lifts precision insertion (USB 27&rarr;100%, Block v1 11&rarr;70%), yet latent physical probing (Weight 40% vs. 89%, Empty-Can 50% vs. 73%) exposes raw-image limits.</p>
+        <strong>Precision &uarr; &middot; Latent Touch &darr;</strong>
+        <p>Astra leads USB &amp; Block, but trails on Weight (40%) &amp; Empty-Can (50%).</p>
       </div>
       <button class="arena-jump" type="button">Back to Tactile RUA &rarr;</button>
     `;
@@ -623,18 +691,25 @@
     arenaTaskGrid.appendChild(frag);
   }
 
+  window.addEventListener('resize', syncArenaPill);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncArenaPill);
+  }
+  syncArenaPill();
+
   if (arenaCard && 'IntersectionObserver' in window && !motion.matches) {
     const arenaObs = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          arenaCard.classList.add('bars-animated');
+        if (entry.isIntersecting && !arenaInView) {
+          arenaInView = true;
+          playArenaPane(arenaCard.querySelector('.arena-pane.is-active'));
           arenaObs.unobserve(arenaCard);
         }
       });
-    }, { threshold: 0.14 });
+    }, { threshold: 0.16 });
     arenaObs.observe(arenaCard);
   } else {
-    arenaCard?.classList.add('bars-animated');
+    arenaCard?.querySelector('.arena-pane.is-active')?.classList.add('is-animated');
   }
 
   // 4. Scroll-spy on sticky header links

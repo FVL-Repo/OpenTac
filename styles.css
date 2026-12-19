@@ -842,29 +842,39 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .inline-link:hover { color: var(--bench); text-decoration-color: var(--bench); }
 
 .arena-switch {
+  position: relative;
   display: inline-flex;
   padding: 4px;
-  gap: 4px;
+  gap: 2px;
   border-radius: 999px;
   background: var(--wash);
   border: 1.5px solid var(--line);
   flex-shrink: 0;
 }
-.arena-tab {
-  padding: 8px 16px;
+.arena-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  background: var(--ink);
+  box-shadow: 0 5px 14px rgba(15, 23, 34, 0.16);
+  transition: transform 340ms var(--spring), width 340ms var(--spring);
+  pointer-events: none;
+}
+.arena-tab {
+  position: relative;
+  z-index: 1;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.81rem;
   font-weight: 800;
   color: var(--muted);
   white-space: nowrap;
-  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  transition: color 200ms ease;
 }
 .arena-tab:hover { color: var(--ink); }
-.arena-tab.is-active {
-  background: var(--ink);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(15, 23, 34, 0.14);
-}
+.arena-tab.is-active { color: #ffffff; }
 
 .arena-card {
   padding: 22px;
@@ -872,9 +882,42 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   background: var(--paper);
   border: 1.5px solid var(--line);
   box-shadow: var(--shadow);
+  overflow: hidden;
 }
 .arena-pane { display: none; }
-.arena-pane.is-active { display: block; animation: staggerIn 280ms var(--spring) both; }
+.arena-pane.is-active { display: block; }
+
+.arena-pane .arena-stagger,
+.arena-pane .task-cell {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--spring), transform 460ms var(--spring), border-color 160ms ease, box-shadow 200ms ease;
+}
+.arena-pane.is-animated .arena-stagger,
+.arena-pane.is-animated .task-cell {
+  opacity: 1;
+  transform: translateY(0);
+}
+.arena-pane .tbar b,
+.arena-pane .rua-bars .bar-row b {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 680ms var(--spring), filter 180ms ease;
+}
+.arena-pane.is-animated .tbar b,
+.arena-pane.is-animated .rua-bars .bar-row b {
+  transform: scaleX(1);
+}
+.arena-pane .task-cell:hover {
+  border-color: #b8c5d6;
+  box-shadow: 0 8px 20px rgba(15, 23, 34, 0.06);
+  transform: translateY(-2px);
+  transition-delay: 0ms !important;
+}
+.arena-pane .rua-stat:hover {
+  transition-delay: 0ms !important;
+}
+.arena-pane .task-cell:hover .tbar b { filter: brightness(1.07); }
 
 .arena-summary-strip {
   display: grid;
@@ -932,9 +975,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   border-radius: 10px;
   background: #fafbfd;
   border: 1px solid #e6ebf2;
-  transition: border-color 160ms ease, transform 180ms var(--spring);
 }
-.task-cell:hover { border-color: #c2cddc; transform: translateY(-1px); }
 .task-cell-head {
   display: flex;
   align-items: baseline;
@@ -981,13 +1022,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   width: var(--w, 0%);
   height: 100%;
   border-radius: 999px;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 650ms var(--spring);
-}
-.arena-card.bars-animated .tbar b,
-.arena-card.bars-animated .rua-bars .bar-row b {
-  transform: scaleX(1);
 }
 .tbar.is-frontier b { background: linear-gradient(90deg, #c2410c, #f97316); }
 .tbar.is-slate b { background: #94a3b8; }
@@ -1032,16 +1066,25 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 /* View 2: Tactile RUA vs. Direct Frontier VLM */
 .rua-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.82fr);
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.78fr);
   gap: 20px;
   align-items: stretch;
 }
 .rua-main { display: flex; flex-direction: column; justify-content: space-between; }
-.rua-subhead h3 { font-size: 1.15rem; font-weight: 900; letter-spacing: -0.025em; }
-.rua-subhead p { margin-top: 4px; font-size: 0.83rem; font-weight: 500; color: var(--body); line-height: 1.5; }
-.rua-bars { display: flex; flex-direction: column; gap: 9px; margin: 16px 0; }
+.rua-micro-head {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.rua-bars { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 16px; }
 .rua-bars .bar-row { grid-template-columns: 142px minmax(64px, 1fr) 52px; font-size: 0.79rem; }
-.rua-table th, .rua-table td { padding: 8px 6px; font-size: 0.78rem; }
+.rua-table th, .rua-table td { padding: 8px 6px; font-size: 0.79rem; }
+.rua-table tbody tr { transition: background 180ms ease; }
+.rua-table tbody tr:hover { background: #f8fafc; }
+.rua-table tbody tr.hi-mem:hover { background: #dcf3ea; }
+.rua-table tbody tr.hi-frontier:hover { background: #ffe8db; }
 
 .rua-highlights { display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
 .rua-stat {
@@ -1049,26 +1092,28 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 16px 18px;
+  padding: 15px 18px;
   border-radius: 12px;
   border: 1.5px solid var(--line);
   background: var(--wash);
 }
+.rua-stat:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 34, 0.06); }
 .rua-stat.is-mem { background: var(--mem-soft); border-color: #bfe8d8; }
 .rua-stat strong {
-  font-size: 1.35rem;
+  font-size: 1.48rem;
   font-weight: 900;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
 .rua-stat.is-mem strong { color: var(--mem); }
 .rua-stat span {
-  margin-top: 5px;
+  margin-top: 4px;
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--body);
-  line-height: 1.45;
+  line-height: 1.38;
 }
 
 .arena-teaser-bar {
@@ -1285,6 +1330,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .reveal { opacity: 1; transform: none; }
-  .bar-row b, .tbar b { transform: scaleX(1); }
+  .reveal, .arena-pane .arena-stagger, .arena-pane .task-cell { opacity: 1; transform: none; }
+  .bar-row b, .tbar b { transform: scaleX(1) !important; }
 }

@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=13">
-  <script src="site.js?v=13" defer></script>
+  <link rel="stylesheet" href="styles.css?v=14">
+  <script src="site.js?v=14" defer></script>
 </head>
 <body id="top">
   <!-- Sticky Neutral Header -->
@@ -66,7 +66,7 @@
             </button>
 
             <p class="cover-lead">
-              An open visuo-tactile robotics series uniting sim–real benchmarking, high-efficiency Tactile Robot-Use Agents (RUAs), and Real2Sim2Real transfer.
+              An open visuo-tactile robotics series uniting sim–real benchmarks, Tactile RUAs, and Real2Sim2Real.
             </p>
 
             <span class="cover-lab">Fudan University (TEAI / FVL) &middot; Shanghai Key Lab &middot; NeoteAI</span>
@@ -118,7 +118,7 @@
                 <div class="pane-view" data-view="mem">
                   <h2 class="hero-title is-mem anim-stagger">OpenTac<span>Mem</span></h2>
                   <p class="hero-lead anim-stagger">
-                    A Tactile Robot-Use Agent (RUA) with 7D physical features and online-verified memory&mdash;outperforming direct GPT-6 Astra prompting at 81&times; fewer tokens.
+                    Tactile Robot-Use Agent with 7D physical features and online-verified skill memory.
                   </p>
                   <p class="hero-desc anim-stagger">
                     Encodes raw optical touch into compact physical measurements, compresses episodes into situation-keyed contact records and <em>Sense · Act · Place</em> skills, and transfers frozen skills zero-shot onto <strong>OpenTacBench</strong> tasks at <strong>81&times; fewer VLM tokens</strong>.
@@ -315,8 +315,8 @@
             <p>Adding 500 diversified simulated demos to 100 real demos boosts real success by <strong>+15–20 pp</strong> and preserves gear assembly performance under lighting shifts.</p>
           </article>
           <article class="finding-card is-mem reveal">
-            <h3>Tactile RUA Beats Direct Frontier VLMs</h3>
-            <p>With 7D physical features and verified memory, OpenTacMem acts as a <strong>Tactile RUA</strong>&mdash;beating direct GPT-6 Astra prompting by <strong>+33.3 pp</strong> on OpenViTac Can Select at <strong>81&times; fewer tokens</strong>.</p>
+            <h3>Tactile RUA Efficiency</h3>
+            <p>7D physical features unlock contact control (<strong>0% &rarr; 88.3%</strong>) and let OpenTacMem beat direct GPT-6 Astra on Can Select at <strong>81&times; fewer tokens</strong>.</p>
           </article>
         </div>
       </div>
@@ -427,24 +427,22 @@
         <div class="arena-top reveal">
           <div class="sec-head arena-head">
             <h2 id="arena-title">Frontier &amp; Tactile RUA Arena</h2>
-            <p><strong>OpenTacMem is a Tactile RUA</strong> that outperforms direct GPT-6 Astra prompting by <strong>+33.3 pp</strong> on OpenViTac Can Select at <strong>81&times; fewer tokens</strong>, alongside <a class="inline-link" href="https://tactalent.github.io" target="_blank" rel="noopener">TacTalent</a>&rsquo;s 11-task GPT-6 Astra evaluation (81.8%).</p>
+            <p><strong>OpenTacMem is a Tactile RUA</strong>&mdash;beating direct GPT-6 Astra prompting on OpenTacBench.</p>
           </div>
 
-          <div class="arena-switch" role="tablist" aria-label="Switch Arena view">
-            <button class="arena-tab is-active" type="button" role="tab" aria-selected="true" data-arena="rua">Tactile RUA (Ours) vs. Direct VLM</button>
-            <button class="arena-tab" type="button" role="tab" aria-selected="false" data-arena="tactalent">TacTalent &middot; 11 Tasks (81.8%)</button>
+          <div class="arena-switch" id="arena-switch" role="tablist" aria-label="Switch Arena view">
+            <span class="arena-pill" id="arena-pill" aria-hidden="true"></span>
+            <button class="arena-tab is-active" type="button" role="tab" aria-selected="true" data-arena="rua">Tactile RUA (Ours)</button>
+            <button class="arena-tab" type="button" role="tab" aria-selected="false" data-arena="tactalent">TacTalent &middot; 11 Tasks</button>
           </div>
         </div>
 
         <div class="arena-card reveal" id="arena-card">
-          <!-- VIEW 1 (Default): Tactile RUA (OpenTacMem) vs. Direct Frontier VLM (TouchMem Table 3) -->
+          <!-- VIEW 1 (Default): Tactile RUA (OpenTacMem) vs. Direct Frontier VLM -->
           <div class="arena-pane is-active" data-arena-pane="rua">
             <div class="rua-grid">
               <div class="rua-main">
-                <div class="rua-subhead">
-                  <h3>Same Frontier Backbone, Superior Tactile RUA</h3>
-                  <p>Zero-demo transfer on external benchmarks (OpenViTac Empty-Can Select &amp; UniVTAC Lift Can) comparing direct GPT-6 Astra prompting (<a class="inline-link" href="https://arxiv.org/abs/2610.26846" target="_blank" rel="noopener">TacTalent</a>) against OpenTacMem&rsquo;s Tactile RUA.</p>
-                </div>
+                <div class="rua-micro-head">External Zero-Demo Transfer &middot; GPT-6 Astra Backbone</div>
 
                 <div class="rua-bars" id="rua-bars" aria-label="Average success rate on external tactile transfer">
                   <div class="bar-row accent-mem"><span>OpenTacMem (RUA)</span><div><b style="--w:86.7%"></b></div><em>86.7%</em></div>
@@ -457,7 +455,6 @@
                   <thead>
                     <tr>
                       <th>Method</th>
-                      <th>Paradigm</th>
                       <th>Can Select</th>
                       <th>Lift Can</th>
                       <th>Avg.</th>
@@ -466,32 +463,28 @@
                   </thead>
                   <tbody>
                     <tr class="hi-mem">
-                      <td>OpenTacMem (Ours)</td>
-                      <td>Tactile RUA</td>
+                      <td>OpenTacMem (Tactile RUA)</td>
                       <td><strong>83.3%</strong></td>
                       <td>90.0%</td>
                       <td><strong>86.7%</strong></td>
                       <td><strong>12.1k</strong></td>
                     </tr>
                     <tr class="hi-frontier">
-                      <td>GPT-6 Astra Direct</td>
-                      <td>TacTalent V+T</td>
+                      <td>GPT-6 Astra Direct (<a class="inline-link" href="https://arxiv.org/abs/2610.26846" target="_blank" rel="noopener">TacTalent</a>)</td>
                       <td>50.0%</td>
                       <td><strong>100.0%</strong></td>
                       <td>75.0%</td>
                       <td>983k</td>
                     </tr>
                     <tr>
-                      <td>FTP-1</td>
-                      <td>Fine-tuned VTLA</td>
+                      <td>FTP-1 (VTLA)</td>
                       <td>50.0%</td>
                       <td>65.0%</td>
                       <td>57.5%</td>
                       <td>&mdash;</td>
                     </tr>
                     <tr>
-                      <td>&pi;<sub>0.5</sub></td>
-                      <td>Fine-tuned VLA</td>
+                      <td>&pi;<sub>0.5</sub> (VLA)</td>
                       <td>48.0%</td>
                       <td>59.0%</td>
                       <td>53.5%</td>
@@ -502,63 +495,63 @@
               </div>
 
               <div class="rua-highlights">
-                <article class="rua-stat is-mem">
-                  <strong>+33.3 pp</strong>
-                  <span>Higher on OpenViTac Empty-Can Select (50.0% &rarr; 83.3%) via frozen zero-demo skill transfer.</span>
+                <article class="rua-stat is-mem arena-stagger">
+                  <strong data-arena-count="33.3" data-prefix="+" data-suffix=" pp" data-decimals="1">+33.3 pp</strong>
+                  <span>OpenViTac Can Select (50% &rarr; 83.3%)</span>
                 </article>
-                <article class="rua-stat is-mem">
-                  <strong>81&times; fewer tokens</strong>
-                  <span>12.1k vs. 983k tokens by querying 7D physical contact measurements instead of raw image loops.</span>
+                <article class="rua-stat is-mem arena-stagger">
+                  <strong data-arena-count="81" data-suffix="&times; fewer">81&times; fewer</strong>
+                  <span>Tokens per eval (12.1k vs. 983k)</span>
                 </article>
-                <article class="rua-stat is-neutral">
-                  <strong>Non-Oracle Contact RUA</strong>
-                  <span>Runs inside Claude Code + CaP-X without simulator success verifiers or ground-truth physical labels.</span>
+                <article class="rua-stat is-neutral arena-stagger">
+                  <strong>Non-Oracle RUA</strong>
+                  <span>Live touch checks in Claude Code + CaP-X</span>
                 </article>
               </div>
             </div>
 
-            <div class="arena-teaser-bar">
-              <span><strong>External 11-Task Benchmark:</strong> Native GPT-6 Astra reaches <strong>81.8%</strong> V+T / <strong>80.6%</strong> V across all 11 OpenViTac tasks (<a class="inline-link" href="https://arxiv.org/abs/2610.26846" target="_blank" rel="noopener">TacTalent</a>, vs. 68.7% OpenVTLA).</span>
-              <button class="arena-teaser-btn" type="button" data-arena-jump="tactalent">Explore all 11 tasks &rarr;</button>
+            <div class="arena-teaser-bar arena-stagger">
+              <span><strong>TacTalent:</strong> GPT-6 Astra reaches <strong>81.8%</strong> V+T across all 11 OpenViTac tasks (vs. 68.7% OpenVTLA).</span>
+              <button class="arena-teaser-btn" type="button" data-arena-jump="tactalent">11-Task Breakdown &rarr;</button>
             </div>
           </div>
 
           <!-- VIEW 2: TacTalent GPT-6 Astra on all 11 OpenViTac tasks -->
           <div class="arena-pane" data-arena-pane="tactalent">
             <div class="arena-summary-strip">
-              <div class="arena-kpi is-frontier">
-                <span class="arena-kpi-num">81.8%</span>
+              <div class="arena-kpi is-frontier arena-stagger">
+                <span class="arena-kpi-num" data-arena-count="81.8" data-suffix="%" data-decimals="1">81.8%</span>
                 <div>
-                  <strong>GPT-6 Astra (V+T)</strong>
-                  <span>+13.1 pp over OpenVTLA &middot; <a class="inline-link" href="https://arxiv.org/abs/2610.26846" target="_blank" rel="noopener">TacTalent &nearr;</a></span>
+                  <strong>GPT-6 Astra V+T</strong>
+                  <span><a class="inline-link" href="https://arxiv.org/abs/2610.26846" target="_blank" rel="noopener">TacTalent &nearr;</a> &middot; +13.1 pp</span>
                 </div>
               </div>
-              <div class="arena-kpi is-slate">
-                <span class="arena-kpi-num">80.6%</span>
+              <div class="arena-kpi is-slate arena-stagger">
+                <span class="arena-kpi-num" data-arena-count="80.6" data-suffix="%" data-decimals="1">80.6%</span>
                 <div>
-                  <strong>GPT-6 Astra (V-only)</strong>
-                  <span>Few-shot closed-loop RoboICL on 11 tasks</span>
+                  <strong>GPT-6 Astra V-only</strong>
+                  <span>Few-shot RoboICL</span>
                 </div>
               </div>
-              <div class="arena-kpi is-bench">
-                <span class="arena-kpi-num">68.7%</span>
+              <div class="arena-kpi is-bench arena-stagger">
+                <span class="arena-kpi-num" data-arena-count="68.7" data-suffix="%" data-decimals="1">68.7%</span>
                 <div>
-                  <strong>OpenVTLA (Specialist)</strong>
-                  <span>Leads Weight (89%) &amp; Empty-Can (73%)</span>
+                  <strong>OpenVTLA</strong>
+                  <span>Specialist baseline</span>
                 </div>
               </div>
             </div>
 
             <div class="arena-legend" aria-label="Chart legend">
-              <span><i class="lg-dot is-frontier"></i>GPT-6 Astra V+T (TacTalent)</span>
-              <span><i class="lg-dot is-slate"></i>GPT-6 Astra V-only</span>
-              <span><i class="lg-dot is-bench"></i>OpenVTLA (OpenTacBench)</span>
+              <span><i class="lg-dot is-frontier"></i>Astra V+T</span>
+              <span><i class="lg-dot is-slate"></i>Astra V</span>
+              <span><i class="lg-dot is-bench"></i>OpenVTLA</span>
             </div>
 
             <div class="task-arena-grid" id="arena-task-grid"></div>
 
             <p class="arena-note">
-              External evaluation reported by <strong>TacTalent</strong> (Yang et al., <a class="inline-link" href="https://arxiv.org/abs/2610.26846" target="_blank" rel="noopener">arXiv:2610.26846</a>, <a class="inline-link" href="https://tactalent.github.io" target="_blank" rel="noopener">Site</a>, <a class="inline-link" href="https://github.com/ccyydd/TacTalent" target="_blank" rel="noopener">GitHub</a>): Astra runs 10 sampled seeds per task (30 across 3 shapes for Insert Block v2) with the adjusted Grasp Chip criterion; OpenVTLA reports full OpenViTac simulation splits.
+              Source: <strong>TacTalent</strong> (<a class="inline-link" href="https://arxiv.org/abs/2610.26846" target="_blank" rel="noopener">arXiv:2610.26846</a> &middot; <a class="inline-link" href="https://tactalent.github.io" target="_blank" rel="noopener">Site</a> &middot; <a class="inline-link" href="https://github.com/ccyydd/TacTalent" target="_blank" rel="noopener">GitHub</a>), 10 sampled seeds/task (30 for Block v2).
             </p>
           </div>
         </div>
