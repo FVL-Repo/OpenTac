@@ -554,7 +554,7 @@
     { name: 'Hardness Classify', vt: 90, v: 70, vtla: 99, tag: 'Touch +20', tagKind: 'frontier' },
     { name: 'Roughness Classify', vt: 100, v: 100, vtla: 100 },
     { name: 'Roughness Regrasp', vt: 100, v: 100, vtla: 90 },
-    { name: 'Empty-Can Select', vt: 50, v: 70, vtla: 73, tag: 'OpenVTLA +23', tagKind: 'bench' },
+    { name: 'Empty-Can Select', vt: 50, v: 70, vtla: 73, tag: 'RUA 83.3%', tagKind: 'mem' },
     { name: 'Grasp Chip', vt: 100, v: 100, vtla: 69 },
     { name: 'Gear Assembly', vt: 80, v: 80, vtla: 91 },
     { name: 'Pull Drawer', vt: 100, v: 100, vtla: 99 },
@@ -581,6 +581,9 @@
 
   arenaTabs.forEach(tab => {
     tab.addEventListener('click', () => switchArena(tab.dataset.arena));
+  });
+  document.querySelectorAll('[data-arena-jump]').forEach(btn => {
+    btn.addEventListener('click', () => switchArena(btn.dataset.arenaJump));
   });
 
   if (arenaTaskGrid) {
@@ -613,7 +616,7 @@
         <strong>Precision Gains vs. Latent Touch</strong>
         <p>GPT-6 Astra lifts precision insertion (USB 27&rarr;100%, Block v1 11&rarr;70%), yet latent physical probing (Weight 40% vs. 89%, Empty-Can 50% vs. 73%) exposes raw-image limits.</p>
       </div>
-      <button class="arena-jump" type="button">Compare Tactile RUA &rarr;</button>
+      <button class="arena-jump" type="button">Back to Tactile RUA &rarr;</button>
     `;
     insight.querySelector('.arena-jump')?.addEventListener('click', () => switchArena('rua'));
     frag.appendChild(insight);

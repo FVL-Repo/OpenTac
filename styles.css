@@ -830,7 +830,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   flex-wrap: wrap;
   margin-bottom: 20px;
 }
-.arena-head { margin-bottom: 0; max-width: 700px; }
+.arena-head { margin-bottom: 0; max-width: 640px; flex: 1 1 420px; }
 .inline-link {
   color: var(--ink);
   font-weight: 700;
@@ -957,6 +957,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 }
 .task-delta.is-frontier { background: var(--frontier-soft); color: var(--frontier); }
 .task-delta.is-bench { background: var(--bench-soft); color: var(--bench); }
+.task-delta.is-mem { background: var(--mem-soft); color: var(--mem); }
 
 .task-bars { display: flex; flex-direction: column; gap: 4px; }
 .tbar {
@@ -1069,6 +1070,34 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   color: var(--body);
   line-height: 1.45;
 }
+
+.arena-teaser-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--frontier-soft);
+  border: 1px solid #fed7c3;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--body);
+}
+.arena-teaser-bar strong { color: var(--ink); font-weight: 800; }
+.arena-teaser-btn {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--frontier);
+  color: #ffffff;
+  font-size: 0.77rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: transform 160ms var(--spring), opacity 150ms ease;
+}
+.arena-teaser-btn:hover { transform: translateY(-1px); opacity: 0.92; }
 
 .grid-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .takeaway-card {
