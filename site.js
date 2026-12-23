@@ -547,7 +547,17 @@
     document.getElementById('results-grid')?.classList.add('bars-animated');
   }
 
-  // 3b. Frontier & Tactile RUA Arena (Sliding Pill + Choreographed Re-Animation on Scroll & Switch)
+  // 3b. Frontier & Tactile RUA Arena (3-Tab Sliding Pill + Choreographed Re-Animation)
+  const BENCH7_TASKS = [
+    { name: 'Weight', star: true, tm: 86.7, direct: 40.0, tokens: '—' },
+    { name: 'Hardness', star: true, tm: 90.0, direct: 90.0, tokens: '—' },
+    { name: 'Roughness', star: true, tm: 86.7, direct: 100.0, tokens: '—' },
+    { name: 'Compositional', star: false, tm: 73.3, direct: 100.0, tokens: '996k', hot: true },
+    { name: 'Strap Pulling', star: false, tm: 90.0, direct: 20.0, tokens: '3.13M', hot: true },
+    { name: 'Blind Retrieval', star: false, tm: 90.0, direct: 0.0, tokens: '547k' },
+    { name: 'Bulb Tightening', star: false, tm: 80.0, direct: 0.0, tokens: '275k' },
+  ];
+
   const TACTALENT_TASKS = [
     { name: 'Weight Classify', vt: 40, v: 50, vtla: 89, tag: 'OpenVTLA +49', tagKind: 'bench' },
     { name: 'Hardness Classify', vt: 90, v: 70, vtla: 99, tag: 'Touch +20', tagKind: 'frontier' },
@@ -564,6 +574,7 @@
 
   const arenaCard = document.getElementById('arena-card');
   const arenaPill = document.getElementById('arena-pill');
+  const arenaBench7Rows = document.getElementById('arena-bench7-rows');
   const arenaTaskGrid = document.getElementById('arena-task-grid');
   const arenaTabs = [...document.querySelectorAll('.arena-tab')];
   const arenaPanes = [...document.querySelectorAll('[data-arena-pane]')];
@@ -618,6 +629,12 @@
         bar.style.transitionDelay = `${110 + idx * 24 + bIdx * 35}ms`;
       });
     });
+    pane.querySelectorAll('.b7-row').forEach((row, idx) => {
+      row.style.transitionDelay = `${30 + idx * 36}ms`;
+      row.querySelectorAll('.b7-bar b').forEach((bar, bIdx) => {
+        bar.style.transitionDelay = `${90 + idx * 34 + bIdx * 45}ms`;
+      });
+    });
     pane.querySelectorAll('.rua-bars .bar-row b').forEach((bar, idx) => {
       bar.style.transitionDelay = `${80 + idx * 70}ms`;
     });
@@ -654,6 +671,27 @@
     btn.addEventListener('click', () => switchArena(btn.dataset.arenaJump));
   });
 
+  if (arenaBench7Rows) {
+    const frag = document.createDocumentFragment();
+    BENCH7_TASKS.forEach(item => {
+      const best = Math.max(item.tm, item.direct);
+      const row = document.createElement('div');
+      row.className = 'b7-row';
+      const tmTxt = Number.isInteger(item.tm) ? `${item.tm}%` : `${item.tm.toFixed(1)}%`;
+      const dTxt = Number.isInteger(item.direct) ? `${item.direct}%` : `${item.direct.toFixed(1)}%`;
+      row.innerHTML = `
+        <span class="b7-name">${item.name}${item.star ? '<sup>*</sup>' : ''}</span>
+        <div class="b7-bars">
+          <div class="b7-bar is-mem${item.tm === best ? ' is-best' : ''}"><div><b style="--w:${item.tm}%"></b></div><em>${tmTxt}</em></div>
+          <div class="b7-bar is-frontier${item.direct === best ? ' is-best' : ''}${item.direct === 0 ? ' is-zero' : ''}"><div><b style="--w:${item.direct}%"></b></div><em>${dTxt}</em></div>
+        </div>
+        <span class="b7-tok${item.hot ? ' is-hot' : ''}">${item.tokens}</span>
+      `;
+      frag.appendChild(row);
+    });
+    arenaBench7Rows.appendChild(frag);
+  }
+
   if (arenaTaskGrid) {
     const frag = document.createDocumentFragment();
     TACTALENT_TASKS.forEach(task => {
@@ -684,9 +722,9 @@
         <strong>Precision &uarr; &middot; Latent Touch &darr;</strong>
         <p>Astra leads USB &amp; Block, but trails on Weight (40%) &amp; Empty-Can (50%).</p>
       </div>
-      <button class="arena-jump" type="button">Back to TouchMem (RUA) &rarr;</button>
+      <button class="arena-jump" type="button">Compare TouchMem (7 Tasks) &rarr;</button>
     `;
-    insight.querySelector('.arena-jump')?.addEventListener('click', () => switchArena('rua'));
+    insight.querySelector('.arena-jump')?.addEventListener('click', () => switchArena('bench7'));
     frag.appendChild(insight);
     arenaTaskGrid.appendChild(frag);
   }

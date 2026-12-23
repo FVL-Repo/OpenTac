@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=15">
-  <script src="site.js?v=15" defer></script>
+  <link rel="stylesheet" href="styles.css?v=16">
+  <script src="site.js?v=16" defer></script>
 </head>
 <body id="top">
   <!-- Sticky Neutral Header -->
@@ -421,25 +421,82 @@
       </div>
     </section>
 
-    <!-- BAND 6: Compact Dual-View Frontier & Tactile RUA Arena -->
+    <!-- BAND 6: Compact 3-View Frontier & Tactile RUA Arena -->
     <section id="arena" class="section band-white" aria-labelledby="arena-title">
       <div class="container">
         <div class="arena-top reveal">
           <div class="sec-head arena-head">
             <h2 id="arena-title">Frontier &amp; Tactile RUA Arena</h2>
-            <p><strong>TouchMem is a Tactile RUA</strong>&mdash;beating direct GPT-6 Astra prompting on OpenTacBench.</p>
+            <p><strong>TouchMem (Tactile RUA)</strong> vs. direct GPT-6 Astra prompting (<a class="inline-link" href="https://tactalent.github.io" target="_blank" rel="noopener">TacTalent</a>).</p>
           </div>
 
           <div class="arena-switch" id="arena-switch" role="tablist" aria-label="Switch Arena view">
             <span class="arena-pill" id="arena-pill" aria-hidden="true"></span>
-            <button class="arena-tab is-active" type="button" role="tab" aria-selected="true" data-arena="rua">TouchMem (Tactile RUA)</button>
-            <button class="arena-tab" type="button" role="tab" aria-selected="false" data-arena="tactalent">TacTalent &middot; 11 Tasks</button>
+            <button class="arena-tab is-active" type="button" role="tab" aria-selected="true" data-arena="bench7">TouchMem vs. Direct</button>
+            <button class="arena-tab" type="button" role="tab" aria-selected="false" data-arena="rua">External Transfer</button>
+            <button class="arena-tab" type="button" role="tab" aria-selected="false" data-arena="tactalent">OpenViTac &middot; 11</button>
           </div>
         </div>
 
         <div class="arena-card reveal" id="arena-card">
-          <!-- VIEW 1 (Default): Tactile RUA (TouchMem) vs. Direct Frontier VLM -->
-          <div class="arena-pane is-active" data-arena-pane="rua">
+          <!-- VIEW 1 (Default): 7-Task Direct Comparison (3 Property + 4 Hard TouchMem-Bench) -->
+          <div class="arena-pane is-active" data-arena-pane="bench7">
+            <div class="b7-grid">
+              <div class="b7-main">
+                <div class="b7-head-bar">
+                  <span class="rua-micro-head">7 Tactile Tasks &middot; Same GPT-6 Astra Backbone</span>
+                  <div class="b7-legend" aria-label="Chart legend">
+                    <span><i class="lg-dot is-mem"></i>TouchMem (RUA)</span>
+                    <span><i class="lg-dot is-frontier"></i>Astra Direct</span>
+                  </div>
+                </div>
+
+                <div class="b7-table-head" aria-hidden="true">
+                  <span>Task</span>
+                  <span>Success Rate (%)</span>
+                  <span>Direct Tokens</span>
+                </div>
+
+                <div class="b7-rows" id="arena-bench7-rows"></div>
+
+                <div class="b7-summary arena-stagger">
+                  <strong>7-Task Mean</strong>
+                  <div class="b7-summary-vals">
+                    <span class="is-mem">TouchMem <strong>85.2%</strong></span>
+                    <span class="is-frontier">Direct <strong>50.0%</strong></span>
+                  </div>
+                  <span class="b7-tok is-hot">1.24M avg</span>
+                </div>
+              </div>
+
+              <div class="rua-highlights">
+                <article class="rua-stat is-mem arena-stagger">
+                  <strong data-arena-count="35.2" data-prefix="+" data-suffix=" pp" data-decimals="1">+35.2 pp</strong>
+                  <span>7-Task Mean (50.0% &rarr; 85.2%)</span>
+                </article>
+                <article class="rua-stat is-mem arena-stagger">
+                  <strong data-arena-count="80.0" data-prefix="+" data-suffix=" pp" data-decimals="1">+80.0 pp</strong>
+                  <span>Contact-Guided 3 tasks (6.7% &rarr; 86.7%)</span>
+                </article>
+                <article class="rua-stat is-neutral arena-stagger">
+                  <strong data-arena-count="90" data-suffix="&times; fewer">90&times; fewer</strong>
+                  <span>Tokens (13.7k vs. 1.24M, peak 3.13M)</span>
+                </article>
+              </div>
+            </div>
+
+            <div class="arena-teaser-bar arena-stagger">
+              <span><strong>OpenViTac 11-Task:</strong> GPT-6 Astra reaches <strong>81.8%</strong> V+T vs. 68.7% OpenVTLA (<a class="inline-link" href="https://arxiv.org/abs/2610.26846" target="_blank" rel="noopener">TacTalent</a>).</span>
+              <button class="arena-teaser-btn" type="button" data-arena-jump="tactalent">11-Task Breakdown &rarr;</button>
+            </div>
+
+            <p class="arena-note">
+              *Weight/Hardness/Roughness Direct scores from TacTalent OpenViTac (10 seeds); Comp./Strap/Blind/Bulb on TouchMem-Bench (10 seeds). TouchMem: Table 1 SR (30 seeds) &amp; 13.7k avg tokens.
+            </p>
+          </div>
+
+          <!-- VIEW 2: External Zero-Demo Transfer (OpenViTac Can Select + UniVTAC Lift Can) -->
+          <div class="arena-pane" data-arena-pane="rua">
             <div class="rua-grid">
               <div class="rua-main">
                 <div class="rua-micro-head">External Zero-Demo Transfer &middot; GPT-6 Astra Backbone</div>
@@ -511,12 +568,12 @@
             </div>
 
             <div class="arena-teaser-bar arena-stagger">
-              <span><strong>TacTalent:</strong> GPT-6 Astra reaches <strong>81.8%</strong> V+T across all 11 OpenViTac tasks (vs. 68.7% OpenVTLA).</span>
-              <button class="arena-teaser-btn" type="button" data-arena-jump="tactalent">11-Task Breakdown &rarr;</button>
+              <span><strong>7-Task Head-to-Head:</strong> On TouchMem-Bench + Property tasks, TouchMem leads Direct by <strong>+35.2 pp</strong> at <strong>90&times; fewer tokens</strong>.</span>
+              <button class="arena-teaser-btn" type="button" data-arena-jump="bench7">7-Task Comparison &rarr;</button>
             </div>
           </div>
 
-          <!-- VIEW 2: TacTalent GPT-6 Astra on all 11 OpenViTac tasks -->
+          <!-- VIEW 3: TacTalent GPT-6 Astra on all 11 OpenViTac tasks -->
           <div class="arena-pane" data-arena-pane="tactalent">
             <div class="arena-summary-strip">
               <div class="arena-kpi is-frontier arena-stagger">
